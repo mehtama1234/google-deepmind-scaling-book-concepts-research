@@ -1,0 +1,66 @@
+{
+  "domain": "google-deepmind-scaling-book-concepts-research",
+  "source_count": 6,
+  "files": [
+    {
+      "file": "01-google-tpu-v6e-v7-ironwood-specs-2025-2026.md",
+      "title": "Google Cloud TPU v6e (Trillium) and TPU v7 (Ironwood) Specifications (2025\u20132026)",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/",
+      "date": "2025-04 / 2026-04",
+      "lens": "Industrial Lab / Hardware",
+      "chars": 1829,
+      "bytes": 1837,
+      "sha256": "1a778821880b413123d1d1ed7c9272487c8e5fe324d68f2f66286f9d51e969d1"
+    },
+    {
+      "file": "02-nvidia-blackwell-b200-gb200-nvl72-specs-2025-2026.md",
+      "title": "NVIDIA Blackwell B200 and GB200 NVL72 Architecture & Roofline Specs (2025\u20132026)",
+      "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+      "date": "2025\u20132026",
+      "lens": "Industrial Lab / Hardware",
+      "chars": 1768,
+      "bytes": 1770,
+      "sha256": "208acd744fe2cc30bde055cd527bc8ce3baa8899faf8be88a60fde2b6c672168"
+    },
+    {
+      "file": "03-huggingface-ultrascale-playbook-2025.md",
+      "title": "Hugging Face Ultra-Scale Playbook: 512-GPU Empirical Distributed Training Findings (2025)",
+      "url": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+      "date": "2025-02-19",
+      "lens": "Industrial Lab / Empirical Systems",
+      "chars": 1796,
+      "bytes": 1796,
+      "sha256": "2df0c40fac0136702d9951b23b41909c187a94f7fc6552076bff93d408ad4092"
+    },
+    {
+      "file": "04-deepseek-v3-fp8-mla-dualpipe-2025.md",
+      "title": "DeepSeek-V3 Technical Report: FP8 Training, MLA KV-Cache Compression, and DualPipe Co-Design (2024\u20132025)",
+      "url": "https://arxiv.org/html/2412.19437v1",
+      "date": "2024-12 / 2025-02",
+      "lens": "Industrial Lab / Co-Design",
+      "chars": 2208,
+      "bytes": 2210,
+      "sha256": "fe980c0f2b4abd36642d7d20f638f57fcb7eb757fca8d241c282151a37a8f992"
+    },
+    {
+      "file": "05-kumar-scaling-laws-for-precision-iclr-2025.md",
+      "title": "Kumar et al. (ICLR 2025): Scaling Laws for Precision and Overtraining Quantization Limits",
+      "url": "https://arxiv.org/html/2411.04330v1",
+      "date": "2024-11 / ICLR 2025",
+      "lens": "Academia / Scaling Theory",
+      "chars": 1915,
+      "bytes": 1917,
+      "sha256": "d4ee64a29ac4a8d99ff873807bfaed8d047cacfe355c81d24f1e04b174d67d1c"
+    },
+    {
+      "file": "06-distserve-mooncake-disaggregated-serving-2024-2026.md",
+      "title": "DistServe (OSDI 2024) & Mooncake (2024\u20132026): Disaggregated Prefill-Decode LLM Serving",
+      "url": "https://arxiv.org/html/2401.09670v2",
+      "date": "2024\u20132026",
+      "lens": "Academia & Industry Production",
+      "chars": 2052,
+      "bytes": 2058,
+      "sha256": "6726705fd3cc1020af8ab3a25420386b2128066a2aeaebeb2c8b301bec4b95e0"
+    }
+  ]
+}
