@@ -1,0 +1,152 @@
+{
+  "source_repo": "https://github.com/jax-ml/scaling-book",
+  "upstream_commit": "173fb0851d7e654872f0327aff2e17607cf24106",
+  "book_url": "https://jax-ml.github.io/scaling-book/",
+  "chapter_count": 13,
+  "total_chars": 500798,
+  "files": [
+    {
+      "file": "00-index.md",
+      "upstream_path": "index.md",
+      "title": "Introduction & Overview",
+      "web_url": "https://jax-ml.github.io/scaling-book/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/index.md",
+      "chars": 15206,
+      "lines": 169,
+      "bytes": 15225,
+      "sha256": "13abb5388afd4eeb804697a93c2ca207b0290d0abb302f0319fe17a6136c22ed"
+    },
+    {
+      "file": "01-roofline.md",
+      "upstream_path": "roofline.md",
+      "title": "Part 1: All About Rooflines",
+      "web_url": "https://jax-ml.github.io/scaling-book/roofline/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/roofline.md",
+      "chars": 23201,
+      "lines": 276,
+      "bytes": 23207,
+      "sha256": "aeb33bc64b70552a631f8102a59cca6dbae2dd08675bdfeaa9b7c8e8502e4492"
+    },
+    {
+      "file": "02-tpus.md",
+      "upstream_path": "tpus.md",
+      "title": "Part 2: How to Think About TPUs",
+      "web_url": "https://jax-ml.github.io/scaling-book/tpus/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/tpus.md",
+      "chars": 38960,
+      "lines": 378,
+      "bytes": 38960,
+      "sha256": "b37d4fea33101744fbbf421c168733329f1b3e7ecd91ad1cdd47223d4f872437"
+    },
+    {
+      "file": "03-sharding.md",
+      "upstream_path": "sharding.md",
+      "title": "Part 3: Sharded Matrices and How to Multiply Them",
+      "web_url": "https://jax-ml.github.io/scaling-book/sharding/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/sharding.md",
+      "chars": 65371,
+      "lines": 728,
+      "bytes": 65406,
+      "sha256": "6dc631f134787bd9b3dd5f098e62cda6e0d2722f31594fed8fab85e60b7b3292"
+    },
+    {
+      "file": "04-transformers.md",
+      "upstream_path": "transformers.md",
+      "title": "Part 4: All the Transformer Math You Need to Know",
+      "web_url": "https://jax-ml.github.io/scaling-book/transformers/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/transformers.md",
+      "chars": 32363,
+      "lines": 472,
+      "bytes": 32373,
+      "sha256": "9d0aa9c021b53b7c1fe58581a7a8d0d7bc8f1377f6013bf7caed4221b15a7d6d"
+    },
+    {
+      "file": "05-training.md",
+      "upstream_path": "training.md",
+      "title": "Part 5: How to Parallelize a Transformer for Training",
+      "web_url": "https://jax-ml.github.io/scaling-book/training/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/training.md",
+      "chars": 61170,
+      "lines": 734,
+      "bytes": 61184,
+      "sha256": "ec6440d0809457c3b7eda30b916c2f1d09035f274b9570b4aafc087200097058"
+    },
+    {
+      "file": "06-applied-training.md",
+      "upstream_path": "applied-training.md",
+      "title": "Part 6: Training LLaMA 3 on TPUs",
+      "web_url": "https://jax-ml.github.io/scaling-book/applied-training/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/applied-training.md",
+      "chars": 14521,
+      "lines": 213,
+      "bytes": 14524,
+      "sha256": "998ff0d45f8a23f65fb848a2c9cb71dfbb8dd4b77ccff565afedc756782010d4"
+    },
+    {
+      "file": "07-inference.md",
+      "upstream_path": "inference.md",
+      "title": "Part 7: All About Inference",
+      "web_url": "https://jax-ml.github.io/scaling-book/inference/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/inference.md",
+      "chars": 71854,
+      "lines": 697,
+      "bytes": 71886,
+      "sha256": "86778b0126c0c161b8b8774c2ad516da39826d37b0b278c78e4c52da9c54cf31"
+    },
+    {
+      "file": "08-applied-inference.md",
+      "upstream_path": "applied-inference.md",
+      "title": "Part 8: Serving LLaMA 3 on TPUs",
+      "web_url": "https://jax-ml.github.io/scaling-book/applied-inference/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/applied-inference.md",
+      "chars": 27448,
+      "lines": 386,
+      "bytes": 27448,
+      "sha256": "6d97969789eaf1fff3e32066db862341be6da2da39bd4c4389bed85bd292a365"
+    },
+    {
+      "file": "09-jax-stuff.md",
+      "upstream_path": "jax-stuff.md",
+      "title": "Part 9: How to Parallelize in JAX",
+      "web_url": "https://jax-ml.github.io/scaling-book/jax-stuff/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/jax-stuff.md",
+      "chars": 28803,
+      "lines": 518,
+      "bytes": 28817,
+      "sha256": "0510e50f85f21243dd8095e73fc59aeb7bc8984cad8e5c07eed1cb53237976cb"
+    },
+    {
+      "file": "10-profiling.md",
+      "upstream_path": "profiling.md",
+      "title": "Part 10: How to Profile TPU Programs",
+      "web_url": "https://jax-ml.github.io/scaling-book/profiling/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/profiling.md",
+      "chars": 19855,
+      "lines": 294,
+      "bytes": 19855,
+      "sha256": "b2a17d8311f20c1662f5289c3fdc1ceb0547dda596986119a4903f8afb7b28ee"
+    },
+    {
+      "file": "11-gpus.md",
+      "upstream_path": "gpus.md",
+      "title": "Part 11: How to Think About GPUs",
+      "web_url": "https://jax-ml.github.io/scaling-book/gpus/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/gpus.md",
+      "chars": 93787,
+      "lines": 876,
+      "bytes": 93820,
+      "sha256": "9e66ec05d0775a5e919f1082f1c294f0e20a8945891582648cce4fe0d3cac0bb"
+    },
+    {
+      "file": "12-conclusion.md",
+      "upstream_path": "conclusion.md",
+      "title": "Part 12: Conclusion",
+      "web_url": "https://jax-ml.github.io/scaling-book/conclusion/",
+      "raw_github_url": "https://raw.githubusercontent.com/jax-ml/scaling-book/173fb0851d7e654872f0327aff2e17607cf24106/conclusion.md",
+      "chars": 8259,
+      "lines": 135,
+      "bytes": 8259,
+      "sha256": "63cdd0894922e8f172fca66f877867014e04a72b2e6f4c30d443ac1b1ff050e0"
+    }
+  ]
+}
