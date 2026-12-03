@@ -1,36 +1,100 @@
 {
-  "generated_at": "2026-12-03T05:09:56+00:00",
+  "generated_at": "2026-12-03T05:19:36+00:00",
   "domain_id": "google-deepmind-scaling-book-concepts-research",
   "source_type": "course",
   "drive_subfolder": "google-deepmind-scaling-book-concepts-research",
-  "files_scanned": 1,
-  "new_files": 1,
+  "files_scanned": 29,
+  "new_files": 28,
   "changed_files": 0,
-  "unchanged_files": 0,
-  "existing_mml_packets": 0,
-  "cluster_count": 1,
+  "unchanged_files": 1,
+  "existing_mml_packets": 8,
+  "cluster_count": 3,
   "wave_size": 4,
   "waves": [
     {
       "wave": 1,
       "clusters": [
-        "raw-material"
+        "raw-material",
+        "research-deep-surveys",
+        "analysis"
       ]
     }
   ],
   "clusters": [
     {
       "cluster": "raw-material",
-      "file_count": 1,
-      "new_or_changed": 1,
-      "total_kb": 13.3,
+      "file_count": 20,
+      "new_or_changed": 19,
+      "total_kb": 513.8,
       "has_mml_packet": false,
       "needs_action": true,
       "sample_files": [
-        "raw-material/auto-ingested/https-jax-ml-github-io-scaling-book.txt"
+        "raw-material/auto-ingested/https-jax-ml-github-io-scaling-book.txt",
+        "raw-material/extracted/00-index.md",
+        "raw-material/extracted/01-roofline.md",
+        "raw-material/extracted/02-tpus.md",
+        "raw-material/extracted/03-sharding.md"
       ],
       "all_files": [
-        "raw-material/auto-ingested/https-jax-ml-github-io-scaling-book.txt"
+        "raw-material/auto-ingested/https-jax-ml-github-io-scaling-book.txt",
+        "raw-material/extracted/00-index.md",
+        "raw-material/extracted/01-roofline.md",
+        "raw-material/extracted/02-tpus.md",
+        "raw-material/extracted/03-sharding.md",
+        "raw-material/extracted/04-transformers.md",
+        "raw-material/extracted/05-training.md",
+        "raw-material/extracted/06-applied-training.md",
+        "raw-material/extracted/07-inference.md",
+        "raw-material/extracted/08-applied-inference.md",
+        "raw-material/extracted/09-jax-stuff.md",
+        "raw-material/extracted/10-profiling.md",
+        "raw-material/extracted/11-gpus.md",
+        "raw-material/extracted/12-conclusion.md",
+        "raw-material/frontier-sources/01-google-tpu-v6e-v7-ironwood-specs-2025-2026.md",
+        "raw-material/frontier-sources/02-nvidia-blackwell-b200-gb200-nvl72-specs-2025-2026.md",
+        "raw-material/frontier-sources/03-huggingface-ultrascale-playbook-2025.md",
+        "raw-material/frontier-sources/04-deepseek-v3-fp8-mla-dualpipe-2025.md",
+        "raw-material/frontier-sources/05-kumar-scaling-laws-for-precision-iclr-2025.md",
+        "raw-material/frontier-sources/06-distserve-mooncake-disaggregated-serving-2024-2026.md"
+      ]
+    },
+    {
+      "cluster": "research-deep-surveys",
+      "file_count": 8,
+      "new_or_changed": 8,
+      "total_kb": 38.0,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/distributed-training-parallelism-tradeoffs.md",
+        "research/deep-surveys/inference-prefill-decode-roofline.md",
+        "research/deep-surveys/jax-sharding-and-xprof-bottleneck-diagnosis.md",
+        "research/deep-surveys/roofline-arithmetic-intensity.md",
+        "research/deep-surveys/serving-latency-throughput-disaggregation.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/distributed-training-parallelism-tradeoffs.md",
+        "research/deep-surveys/inference-prefill-decode-roofline.md",
+        "research/deep-surveys/jax-sharding-and-xprof-bottleneck-diagnosis.md",
+        "research/deep-surveys/roofline-arithmetic-intensity.md",
+        "research/deep-surveys/serving-latency-throughput-disaggregation.md",
+        "research/deep-surveys/sharded-matmul-and-collectives.md",
+        "research/deep-surveys/tpu-gpu-interconnect-topology.md",
+        "research/deep-surveys/transformer-flops-memory-accounting.md"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 1,
+      "new_or_changed": 1,
+      "total_kb": 17.0,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/survey/themes-and-3-lens-survey.md"
+      ],
+      "all_files": [
+        "analysis/survey/themes-and-3-lens-survey.md"
       ]
     }
   ]

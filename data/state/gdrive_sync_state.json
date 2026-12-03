@@ -1,0 +1,128 @@
+{
+  "root_folder_id": "1QJhgTUV1xJFXwEN8HOiIeI6eON80WCmu",
+  "subfolder_id": "1OEYAscNvYhmXt1XBo6-R2OD1V8_j8e3I",
+  "files": {
+    "distributed-training-parallelism-tradeoffs-clean-writeup.md": {
+      "id": "1UQjjRUbf0CimEpe2debFV2HdROE4HlXxCvZFVZWFQK4",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:19:49+00:00"
+    },
+    "distributed-training-parallelism-tradeoffs-notebooklm-source.md": {
+      "id": "1If-ezZ6cUYAk_IjjLLM-HsAYkFsWpmwctKvnHuBgaXg",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:19:52+00:00"
+    },
+    "inference-prefill-decode-roofline-clean-writeup.md": {
+      "id": "1u6LgCJG3xlcDw98xaWDC91w46FNH4nO1fBQC3l_1RU0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:19:56+00:00"
+    },
+    "inference-prefill-decode-roofline-notebooklm-source.md": {
+      "id": "1UQH9jOPuvEL8BQYZM3SGe664fRdCxXpgLNtEVJF0dvE",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:19:58+00:00"
+    },
+    "jax-sharding-and-xprof-bottleneck-diagnosis-clean-writeup.md": {
+      "id": "1aUXiMAyPMfVR4-5jn6mr9gCzzGqnVCXuc9ZJOe4j1jo",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:01+00:00"
+    },
+    "jax-sharding-and-xprof-bottleneck-diagnosis-notebooklm-source.md": {
+      "id": "11wGW1w7CpkCQtHU5vzRm4r231TAfXuNCv-2Xotftr4g",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:04+00:00"
+    },
+    "roofline-arithmetic-intensity-clean-writeup.md": {
+      "id": "1rM8x-2H9K1Rnu99sGPZVx6bwIoC8hllMJaYv1mELpIk",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:07+00:00"
+    },
+    "roofline-arithmetic-intensity-notebooklm-source.md": {
+      "id": "1tr1uHX-NsEOVcOpAqAduHqgW9urzKo-y0FryV-EPRAc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:09+00:00"
+    },
+    "serving-latency-throughput-disaggregation-clean-writeup.md": {
+      "id": "1yx6LqphY1C4-oDDqvEi4QIlk0en4ZoA4e3q6Fgs_dW8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:12+00:00"
+    },
+    "serving-latency-throughput-disaggregation-notebooklm-source.md": {
+      "id": "1yNu7ODk6C-YQRAHygBr-YAUrjillNXyRzJQuJXv56hc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:13+00:00"
+    },
+    "sharded-matmul-and-collectives-clean-writeup.md": {
+      "id": "1ap2-7218JcxdQsDJLjATL5lFOmUgAlvVvRkrTzf2OkY",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:17+00:00"
+    },
+    "sharded-matmul-and-collectives-notebooklm-source.md": {
+      "id": "13JpJKVlhOi4amUtZFn500lEHHWaYFZ9_uTk7zlTFMTo",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:20+00:00"
+    },
+    "tpu-gpu-interconnect-topology-clean-writeup.md": {
+      "id": "1M5XZQby4BA5ffGZvKmmKzAFDWcEJ4fQbLer7sFjs4uI",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:22+00:00"
+    },
+    "tpu-gpu-interconnect-topology-notebooklm-source.md": {
+      "id": "1KbEXBQVFObtiKUPVvfj6hOgWWI6TGjOG0pJw-xP7Kx4",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:25+00:00"
+    },
+    "transformer-flops-memory-accounting-clean-writeup.md": {
+      "id": "1y8vSQHCVEGwc01517otcNYWmQXAqdrztzcOD_10JdOQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:27+00:00"
+    },
+    "transformer-flops-memory-accounting-notebooklm-source.md": {
+      "id": "1ehYe2PlskKohtNlpEBUkJkBnPgzOi9n5fn-8g2l-dro",
+      "as_gdoc": true,
+      "updated_at": "2026-12-03T05:20:30+00:00"
+    },
+    "distributed-training-parallelism-tradeoffs-podcast-prompt.txt": {
+      "id": "1JzasoAfjoHOZriDuldjY6cFzQ6jBmZmS",
+      "as_gdoc": false,
+      "updated_at": "2026-12-03T05:20:31+00:00"
+    },
+    "inference-prefill-decode-roofline-podcast-prompt.txt": {
+      "id": "1zoCCcf9CWxhhczp_zAOCPZVB2BY6H79S",
+      "as_gdoc": false,
+      "updated_at": "2026-12-03T05:20:31+00:00"
+    },
+    "jax-sharding-and-xprof-bottleneck-diagnosis-podcast-prompt.txt": {
+      "id": "1di8RGu_LvR0O8MVvnvI82as7ttL8h94Z",
+      "as_gdoc": false,
+      "updated_at": "2026-12-03T05:20:32+00:00"
+    },
+    "roofline-arithmetic-intensity-podcast-prompt.txt": {
+      "id": "1oqhREYKR9bdlPu6OXTpi-WCHNRAMcfg8",
+      "as_gdoc": false,
+      "updated_at": "2026-12-03T05:20:33+00:00"
+    },
+    "serving-latency-throughput-disaggregation-podcast-prompt.txt": {
+      "id": "1HaSSly-zdbzeJY_I83hHdH3F9V0Qs8Sr",
+      "as_gdoc": false,
+      "updated_at": "2026-12-03T05:20:34+00:00"
+    },
+    "sharded-matmul-and-collectives-podcast-prompt.txt": {
+      "id": "11veH2njQZsXadUJYJbcdvILRgF9NhrkL",
+      "as_gdoc": false,
+      "updated_at": "2026-12-03T05:20:34+00:00"
+    },
+    "tpu-gpu-interconnect-topology-podcast-prompt.txt": {
+      "id": "1-ZYQr1ed0d9T5LAw1M3DmAJersrA4Wn2",
+      "as_gdoc": false,
+      "updated_at": "2026-12-03T05:20:35+00:00"
+    },
+    "transformer-flops-memory-accounting-podcast-prompt.txt": {
+      "id": "1hse4Z0xazVFNozjXjloyAJ6mU8uX2eyP",
+      "as_gdoc": false,
+      "updated_at": "2026-12-03T05:20:36+00:00"
+    }
+  },
+  "subfolder_url": "https://drive.google.com/drive/folders/1OEYAscNvYhmXt1XBo6-R2OD1V8_j8e3I",
+  "updated_at": "2026-12-03T05:20:36+00:00"
+}
