@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-03T05:16:15+00:00",
+  "lab_count": 4,
+  "labs": [
+    {
+      "lab_id": "lab01_roofline_arithmetic_intensity",
+      "topic": "Rooflines, Critical Batch Size & Hardware Utilization",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "critical_intensity_flops_per_byte": {
+          "TPU_v5p_BF16": 166.0,
+          "TPU_v7_Ironwood_BF16": 313.0,
+          "TPU_v7_Ironwood_FP8": 626.1,
+          "NVIDIA_GB200_BF16": 312.5,
+          "NVIDIA_GB200_FP8": 625.0,
+          "NVIDIA_GB200_FP4": 1250.0,
+          "NVIDIA_GB200_W4A16": 312.5
+        },
+        "critical_batch_tokens": {
+          "TPU_v5p_BF16": 166.0,
+          "TPU_v7_Ironwood_BF16": 313.0,
+          "TPU_v7_Ironwood_FP8": 313.0,
+          "NVIDIA_GB200_BF16": 312.5,
+          "NVIDIA_GB200_FP8": 312.5,
+          "NVIDIA_GB200_FP4": 312.5,
+          "NVIDIA_GB200_W4A16": 78.1
+        },
+        "gb200_b64_bf16_tflops": 506.9,
+        "gb200_b64_w4a16_tflops": 1968.9,
+        "gb200_b64_fp4_tflops": 1968.9,
+        "w4a16_vs_bf16_speedup_at_b64": 3.88
+      },
+      "takeaway": "Symmetric FP4/FP8 scales compute and weight bytes together, keeping critical batch size ~312-313 tokens on both Ironwood and GB200; weight-only W4A16 shrinks bytes without raising compute rate, cutting critical batch size 4x to 78.1 tokens and speeding up B=64 decode by ~3.88x."
+    },
+    {
+      "lab_id": "lab02_tpu_gpu_interconnect_topology",
+      "topic": "TPU Torus vs. GPU NVLink/InfiniBand Topology & Collectives",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "h800_tp8_intranode_allreduce_ms": 2.8,
+        "h800_tp16_crossnode_allreduce_ms": 9.6,
+        "h800_node_cliff_slowdown_factor": 3.43,
+        "gb200_nvl72_tp16_allreduce_ms": 0.533,
+        "ironwood_3d_ici_tp16_allreduce_ms": 0.8,
+        "alltoall_1d_ring_n16_ms": 5.12,
+        "alltoall_nvlink5_switched_n16_ms": 0.267
+      },
+      "takeaway": "Crossing an 8-GPU H800 node boundary from TP=8 to TP=16 triggers a 3.43x AllReduce slowdown due to the 160 GB/s NVLink -> 50 GB/s InfiniBand cliff, whereas GB200 NVL72 (72-GPU flat NVLink 5.0) and TPU 3D ICI keep TP=16 sub-millisecond."
+    },
+    {
+      "lab_id": "lab03_sharded_matmul_and_collectives",
+      "topic": "Sharded Matrix Multiplications, Collective Communication & Overlapping",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "reducescatter_mb_per_chip": 58.72,
+        "allreduce_mb_per_chip": 117.44,
+        "reducescatter_vs_allreduce_bytes_ratio": 0.5,
+        "serialized_allreduce_step_ms": 1.8,
+        "serialized_reducescatter_step_ms": 1.4,
+        "chunked_overlap_sweep_ms": {
+          "K=1": 1.815,
+          "K=2": 1.43,
+          "K=4": 1.26,
+          "K=8": 1.22,
+          "K=16": 1.29,
+          "K=32": 1.505
+        },
+        "optimal_chunk_count": "K=8",
+        "mfu_serialized_allreduce": 0.556,
+        "mfu_overlapped_allreduce": 0.82
+      },
+      "takeaway": "Replacing AllReduce with ReduceScatter halves wire bytes, and pipelining K=8 chunks raises MFU from 55.6% (serialized) to 82.0% before per-chunk launch overhead degrades performance at K=32."
+    },
+    {
+      "lab_id": "lab04_transformer_flops_memory_accounting",
+      "topic": "Transformer FLOPs, Activation Memory & Precision Scaling Laws",
+      "fundamental_limit": "information",
+      "metrics": {
+        "non_embed_params_billions": 68.45,
+        "mixed_precision_adam_state_gb": 1095.2,
+        "causal_attention_flop_share": {
+          "S=2048": 0.019,
+          "S=8192": 0.073,
+          "S=32768": 0.239,
+          "S=131072": 0.557
+        },
+        "effective_param_ratio_neff_over_n": {
+          "P=4bit": 0.8647,
+          "P=6bit": 0.9502,
+          "P=8bit": 0.9817,
+          "P=16bit": 0.9997
+        },
+        "ptq_4bit_degradation_vs_overtraining": {
+          "D/N=20": 0.0193,
+          "D/N=200": 0.0543,
+          "D/N=1000": 0.1119,
+          "D/N=2000": 0.1529
+        }
+      },
+      "takeaway": "At 70B scale, mixed-precision training state alone takes ~1.09 TB, causal attention grows from 1.9% of FLOPs at S=2K to 55.6% at S=128K, and 4-bit PTQ degradation rises ~7.9x between Chinchilla (D/N=20) and Llama-3-style overtraining (D/N=2000)."
+    }
+  ]
+}

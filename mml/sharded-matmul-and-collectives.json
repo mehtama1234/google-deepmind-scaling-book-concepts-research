@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:sharded-matmul-and-collectives",
+  "kind": "domain_synthesis",
+  "domain_id": "google-deepmind-scaling-book-concepts-research",
+  "title": "Why can splitting one big table across chips cut speed in half?",
+  "question_and_purpose": "Why can splitting one large multiplication across several chips waste half of every step waiting on messages?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "slices",
+    "totals",
+    "wait",
+    "overlap",
+    "chunks"
+  ],
+  "layer_1_plain_answer": "When two chips split the same matching edge of a table, neither chip holds the full answer alone. Each chip finishes its slices and then must wait while partial totals travel across the wire. When work is broken into small chunks so math and shipping overlap, however, that wait largely vanishes.",
+  "why_ladder": {
+    "what_changed": "Pair column-sharded and row-sharded layers (eliminating inner reductions), use ReduceScatter instead of AllReduce when outputs stay sharded, and chunk collectives to overlap with matrix compute.",
+    "why_it_helps": "Replacing an AllReduce with ReduceScatter halves wire bytes, pairing complementary shards removes one barrier per MLP block, and chunking runs wire transfers concurrently with math instead of sequentially.",
+    "why_that_matters": "It converts additive compute-plus-communication time into the maximum of the two, preventing wire movement from halving hardware utilization.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Two painters working on separate halves of a mural lose time if they both stop painting to pass buckets, instead of passing the next color while painting the current panel.",
+    "disproof_test": "If replacing serialized AllReduce with K-chunked collective matmul when T_math equals T_comms fails to reduce total step time below 0.75 * (T_math + T_comms), then communication overlap is not hiding wire transfer time."
+  },
+  "familiar_situation": {
+    "example": "A catering crew slices vegetables, stops completely to carry the whole bowl to the stove, and only starts cooking after the entire bowl arrives.",
+    "what_analogy_does_not_preserve": "Splitting GPU/TPU collectives into tiny chunks incurs per-launch kernel latency and network header overhead, so infinitely small chunks eventually slow execution down."
+  },
+  "concepts": [
+    {
+      "word": "slices",
+      "meaning": "Local matrix shards held in each chip's memory."
+    },
+    {
+      "word": "totals",
+      "meaning": "Partial dot-product sums that must be added across chips."
+    },
+    {
+      "word": "wait",
+      "meaning": "Serialized stall time when math pauses for a collective."
+    },
+    {
+      "word": "overlap",
+      "meaning": "Running wire transfers concurrently with active matrix math."
+    },
+    {
+      "word": "chunks",
+      "meaning": "Sub-blocks of a tensor streamed through compute and network in stages."
+    }
+  ],
+  "relationships": [
+    "Sharding both operands along the contracting dimension forces a cross-chip reduction of partial totals.",
+    "Pipelining K chunks overlaps (K-1)/K of communication behind compute, collapsing T_math + T_comms toward max(T_math, T_comms)."
+  ],
+  "mechanism": [
+    "Write the matrix multiplication in named-axis sharding notation to see whether the contracting axis is sharded.",
+    "Choose ReduceScatter when downstream ops accept sharded outputs, halving bytes compared to AllReduce.",
+    "Schedule chunked or dual-stream execution so wire transfers run while math units process the prior chunk."
+  ],
+  "boundary": "Overlap can only hide communication up to T_math; if T_comms strictly exceeds T_math, even perfect overlap remains communication-bound at T_comms.",
+  "precise_terms": [
+    {
+      "term": "Contracting Dimension",
+      "plain_anchor": "the matching inner edge of two tables that gets summed away"
+    },
+    {
+      "term": "ReduceScatter vs. AllReduce",
+      "plain_anchor": "sending each chip only its needed piece of the final totals instead of broadcasting everything"
+    },
+    {
+      "term": "Collective Matmul / DualPipe",
+      "plain_anchor": "streaming chunks so math and wire shipping overlap continuously"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/sharded-matmul-and-collectives.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Analytical overlap formulas do not account for SM contention when communication kernels borrow compute units (as in DeepSeek-V3's 20-SM PTX allocation).",
+    "source_sha256": "16a14edec6a5b24bfa660dea9eda1b5c14846d743e3955e5fcc07730dc63e058"
+  },
+  "challenge": "Objection: Why not always split into 64 chunks to hide 98% of communication? Check: Each chunk adds synchronization and network packet latency, and tiny GEMMs drop below hardware tile utilization, creating an interior optimum (often 4-8 chunks).",
+  "transfer": {
+    "scenario": "A construction site pours concrete in one giant batch, forcing the finishing crew to stand idle for two hours until every truck finishes dumping.",
+    "question": "Predict the speedup from pouring in 4 staggered sections while finishing earlier sections, and identify when staggering stops helping."
+  },
+  "rubric": {
+    "strong": "Predicts total time approaches max(pour_time, finish_time) plus one section's startup lag, and notes staggering stops helping once one stage strictly dominates or setup overhead per section exceeds savings.",
+    "partial": "Sees that staggered pouring reduces idle time but cannot explain the limit when pouring takes much longer than finishing.",
+    "misconception": "Assumes splitting into 100 tiny pours will make total job time drop toward zero."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

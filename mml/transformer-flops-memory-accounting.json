@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:transformer-flops-memory-accounting",
+  "kind": "domain_synthesis",
+  "domain_id": "google-deepmind-scaling-book-concepts-research",
+  "title": "Why can training a small model longer make shrinking its numbers fail?",
+  "question_and_purpose": "Why does training a compact model on far more text make rounding its saved weights to four bits hurt quality more?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "notebook",
+    "notes",
+    "pages",
+    "rounding",
+    "blur"
+  ],
+  "layer_1_plain_answer": "A small notebook packed with dense notes uses every bit of space on its pages. Heavy rounding after writing turns tight handwriting into blur, erasing details that a half-empty notebook could spare. When you use wider pages or adjust scale block by block during writing, however, rounding keeps the notes readable.",
+  "why_ladder": {
+    "what_changed": "Account for numeric precision directly inside scaling budgets via effective parameter count and fine-grained block scaling with high-precision accumulation (e.g., 1x128/128x128 FP8 with FP32 promotion) instead of naive post-training rounding.",
+    "why_it_helps": "Fine-grained block scales prevent rare large activations from compressing the dynamic range of neighboring values, and high-precision accumulation stops rounding drift across long dot products.",
+    "why_that_matters": "It preserves representational capacity per bit, avoiding information loss when weights are heavily saturated by overtraining.",
+    "fundamental_limit": "information",
+    "simple_picture": "Compressing a nearly blank photo to a tiny JPEG barely changes it, but compressing a dense map filled with tiny street names smears the labels into unreadable gray.",
+    "disproof_test": "If post-training 4-bit quantization produces identical perplexity loss on a model trained at D/N = 2000 as on the same architecture trained at D/N = 20, then weight information saturation from overtraining is not driving quantization degradation."
+  },
+  "familiar_situation": {
+    "example": "A pocket dictionary crammed with tiny abbreviations becomes unreadable if photocopied at low resolution, whereas a large-print book survives the same copy.",
+    "what_analogy_does_not_preserve": "During low-precision training (unlike post-hoc photocopying), gradient updates adapt weights around the quantization grid, so training a slightly larger model natively in FP8 can beat a smaller BF16 model at the same compute."
+  },
+  "concepts": [
+    {
+      "word": "notebook",
+      "meaning": "The fixed parameter count of a neural network."
+    },
+    {
+      "word": "notes",
+      "meaning": "Patterns learned from pretraining tokens."
+    },
+    {
+      "word": "pages",
+      "meaning": "Bit precision allocated to store each weight."
+    },
+    {
+      "word": "rounding",
+      "meaning": "Quantizing weights or activations to fewer bits."
+    },
+    {
+      "word": "blur",
+      "meaning": "Loss degradation caused by quantization noise."
+    }
+  ],
+  "relationships": [
+    "Raising the token-to-parameter ratio D/N packs more learned information per weight, increasing sensitivity to post-training rounding.",
+    "Shrinking quantization scale blocks (from per-tensor to 1x128 tiles) isolates outliers so normal values retain full bit resolution."
+  ],
+  "mechanism": [
+    "Compute training FLOPs (6ND plus quadratic attention) and state memory (16-18 bytes/param in mixed precision).",
+    "Estimate effective parameter count N_eff(N, P) to decide whether extra parameters at FP8 beat fewer parameters at BF16.",
+    "If training in FP8, apply tile/block scaling and periodic FP32 accumulation to prevent outlier clipping and accumulator drift."
+  ],
+  "boundary": "Kumar et al.'s fitted constants depend on architecture and tokenizer and were validated up to 1.7B parameters; exact crossover points shift with block-wise FP formats and MoE sparsity.",
+  "precise_terms": [
+    {
+      "term": "6ND Training FLOPs",
+      "plain_anchor": "six multiply-add operations per saved number per training word"
+    },
+    {
+      "term": "Effective Parameter Count (N_eff)",
+      "plain_anchor": "how much usable notebook capacity remains after rounding pages"
+    },
+    {
+      "term": "Overtraining Ratio (D/N)",
+      "plain_anchor": "how densely training notes are crammed into each notebook page"
+    },
+    {
+      "term": "Block-Wise FP8 + FP32 Promotion",
+      "plain_anchor": "setting a local ruler per small patch and tallying sums in full precision"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/transformer-flops-memory-accounting.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Matches within 0.25% loss in FP8 on DeepSeek-V3 do not prove that 4-bit full pretraining matches BF16 at frontier token ratios without new microscaling hardware.",
+    "source_sha256": "07166493e0b9059999a04a85e13a9c4281ee504864b0877e8295cbb270492ed0"
+  },
+  "challenge": "Objection: Isn't training longer on a small model always better for deployment because inference is cheaper? Check: Under fixed 4-bit PTQ, Kumar et al. show that past a critical D/N ratio, extra training tokens actually worsen final quantized loss.",
+  "transfer": {
+    "scenario": "An audio engineer packs 20 layered instruments into one narrow frequency band, then exports the track at an ultra-low MP3 bitrate.",
+    "question": "Predict why adding even more musical detail before export makes the low-bitrate file sound muddier, and name two fixes."
+  },
+  "rubric": {
+    "strong": "Predicts muddier audio because denser signal exceeds the bitrate's information capacity and suffers quantization distortion; proposes either raising bitrate/band capacity or mixing directly with the target encoder in the loop.",
+    "partial": "Notes that low bitrate hurts dense tracks but only suggests lowering volume without addressing bit capacity or encoding-aware mixing.",
+    "misconception": "Assumes higher-quality studio input always yields strictly better output after fixed lossy compression."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

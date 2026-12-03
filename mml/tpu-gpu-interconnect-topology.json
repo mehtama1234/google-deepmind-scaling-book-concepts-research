@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:tpu-gpu-interconnect-topology",
+  "kind": "domain_synthesis",
+  "domain_id": "google-deepmind-scaling-book-concepts-research",
+  "title": "Why does adding a ninth chip suddenly slow a cluster down?",
+  "question_and_purpose": "Why can spreading a job from eight chips to sixteen chips suddenly make every step slower instead of faster?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "hallway",
+    "bridge",
+    "rooms",
+    "traffic",
+    "slowdown"
+  ],
+  "layer_1_plain_answer": "Inside one building, workers pass boxes down a wide hallway with almost no traffic. Adding a ninth worker forces boxes across a narrow bridge between rooms, causing a sudden slowdown. When every worker shares the same wide fabric, however, adding more rooms keeps pace instead of stalling.",
+  "why_ladder": {
+    "what_changed": "Map high-frequency tensor or expert communication strictly inside the fast scale-up domain (intra-node NVLink or local TPU torus axes) and reserve slow scale-out links for low-frequency data or pipeline stages.",
+    "why_it_helps": "Keeping frequent per-layer reductions on links with 3-9x higher bandwidth prevents slow cross-node NICs from serializing every layer's forward and backward pass.",
+    "why_that_matters": "It stops inter-node wire bandwidth from dominating step time across the entire cluster.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Eight cooks passing plates across one shared counter work smoothly, but putting the ninth cook across a busy street forces everyone to pause at the crosswalk.",
+    "disproof_test": "If running tensor parallelism at TP=16 across two 8-GPU nodes connected by 50 GB/s InfiniBand achieves the same step-time scaling as TP=16 inside a single 72-GPU NVLink domain, then the node-boundary bandwidth cliff is not governing collective time."
+  },
+  "familiar_situation": {
+    "example": "A team working around one table hands papers directly to each other, while a remote office must mail folders overnight across town.",
+    "what_analogy_does_not_preserve": "A TPU 3D torus has no central table switch at all; every chip talks only to nearest neighbors, so bisection bandwidth scales with torus surface area rather than a single switch backplane."
+  },
+  "concepts": [
+    {
+      "word": "hallway",
+      "meaning": "High-bandwidth intra-domain interconnect such as NVLink or local ICI."
+    },
+    {
+      "word": "bridge",
+      "meaning": "Lower-bandwidth cross-node network such as InfiniBand or Ethernet."
+    },
+    {
+      "word": "rooms",
+      "meaning": "Individual accelerator nodes or scale-up domains."
+    },
+    {
+      "word": "traffic",
+      "meaning": "Collective byte volume exchanged between chips each step."
+    },
+    {
+      "word": "slowdown",
+      "meaning": "Exposed communication stalls that drop cluster utilization."
+    }
+  ],
+  "relationships": [
+    "Crossing from a switched intra-node domain to inter-node links drops available collective bandwidth by 3-9x on standard 8-GPU servers.",
+    "Capping MoE token routing to a bounded number of nodes keeps most dispatch traffic inside fast intra-node links."
+  ],
+  "mechanism": [
+    "Inspect the physical hardware hierarchy: intra-domain link speed, inter-domain NIC speed, and torus dimensions.",
+    "Assign latency-sensitive per-layer collectives (TP, local EP) to the fastest inner domain.",
+    "Assign coarse-grained or easily overlapped collectives (DP, PP) to slower outer links."
+  ],
+  "boundary": "Expanding the scale-up domain (such as GB200 NVL72 or a TPU pod with uniform ICI) moves the cliff outward to 72 or thousands of chips, but does not eliminate physical hop latency or bisection limits for global AllToAll.",
+  "precise_terms": [
+    {
+      "term": "Scale-Up vs. Scale-Out Domain",
+      "plain_anchor": "the wide building hallway versus the narrow bridge between buildings"
+    },
+    {
+      "term": "3D Torus ICI",
+      "plain_anchor": "direct neighbor-to-neighbor hallways arranged in a three-dimensional grid"
+    },
+    {
+      "term": "Bisection Bandwidth",
+      "plain_anchor": "the total traffic capacity across the narrowest cut splitting the cluster in two"
+    },
+    {
+      "term": "Node-Limited MoE Routing",
+      "plain_anchor": "capping how many bridges any single token is allowed to cross"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/tpu-gpu-interconnect-topology.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Topology-aware placement alone does not guarantee high utilization if collective software libraries fail to overlap transfers with compute.",
+    "source_sha256": "26585976358d38dd327b068703256c609b27d1e16c931a9e0cfb9acc32c6c56a"
+  },
+  "challenge": "Objection: On a uniform TPU torus, there is no node boundary, so any collective scales identically with chip count. Check: Ring AllGather stays constant in bandwidth time as N grows, but 1D ring AllToAll time grows linearly with N due to bisection limits.",
+  "transfer": {
+    "scenario": "A regional bank clears transfers instantly inside one city's fiber loop, but expanding a high-frequency trading desk to a second city routes every trade over a slower long-haul cable.",
+    "question": "Predict what happens to trade latency when every order requires unanimous sign-off across both cities, and name the architectural fix."
+  },
+  "rubric": {
+    "strong": "Predicts latency jumps to the long-haul link bound for every trade, and proposes keeping synchronous per-order splits inside one city while synchronizing only coarse batch summaries across cities.",
+    "partial": "Recognizes the second city's cable is slower but suggests compressing messages without changing which operations cross the cable.",
+    "misconception": "Believes doubling total computers across two cities will automatically halve per-trade latency."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
