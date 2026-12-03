@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:jax-sharding-and-xprof-bottleneck-diagnosis",
+  "kind": "domain_synthesis",
+  "domain_id": "google-deepmind-scaling-book-concepts-research",
+  "title": "Why can a meter read ninety percent busy while real progress crawls?",
+  "question_and_purpose": "Why can a dashboard show ninety percent chip activity while a training run finishes three times slower than the chip speed limit predicts?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "meter",
+    "busy",
+    "spinning",
+    "useful",
+    "trace"
+  ],
+  "layer_1_plain_answer": "A simple busy meter counts any moment a chip is active, even when it is spinning on copies, waiting on messages, or redoing old work. Looking at a step trace and counting only useful math exposes where real time actually went. When you track useful math against hardware peak instead of the busy meter, however, the hidden waste becomes obvious.",
+  "why_ladder": {
+    "what_changed": "Replace coarse device-utilization proxies with Model FLOPs Utilization (MFU) and XProf trace-level step attribution (separating useful MXU math, exposed collectives, host stalls, and unfused VPU copies), using shard_map or custom kernels where auto-sharding stalls.",
+    "why_it_helps": "Measuring useful model FLOPs per wall-clock second directly exposes non-productive device activity (padding, redundant copies, serialized collectives, input stalls) that device-active meters hide.",
+    "why_that_matters": "It closes the proxy measurement gap between looking busy and actually advancing training near the physical roofline.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "A delivery truck's engine-hours meter reads 100% busy all afternoon even if the driver spent half the shift idling in traffic and repacking the same boxes.",
+    "disproof_test": "If eliminating exposed collectives and host input stalls identified in an XProf trace fails to raise measured MFU while device-active percentage stays above 85%, then the trace attribution did not identify the true bottleneck."
+  },
+  "familiar_situation": {
+    "example": "A factory tracks whether conveyor belts are turning rather than finished widgets shipped, missing that workers are re-running defective batches twice.",
+    "what_analogy_does_not_preserve": "In ML accelerators, some extra compute (such as activation rematerialization) is an intentional trade to save HBM capacity, so MFU must be interpreted alongside memory feasibility."
+  },
+  "concepts": [
+    {
+      "word": "meter",
+      "meaning": "Coarse hardware utilization dashboards such as GPU-Util %."
+    },
+    {
+      "word": "busy",
+      "meaning": "Any kernel occupying the chip regardless of useful output."
+    },
+    {
+      "word": "spinning",
+      "meaning": "Time spent on copies, padding, unfused casts, or blocked collectives."
+    },
+    {
+      "word": "useful",
+      "meaning": "Productive forward and backward model FLOPs (6ND) per step."
+    },
+    {
+      "word": "trace",
+      "meaning": "Timeline profile showing exact device compute, comms, and host gaps."
+    }
+  ],
+  "relationships": [
+    "Coarse device-active meters conflate useful matrix math with memory copies, padding, and busy-wait collectives.",
+    "Decomposing wall-clock step time in a profiler trace pinpoints whether compiler sharding, input feeding, or kernel fusion is depressing MFU."
+  ],
+  "mechanism": [
+    "Compute true MFU = (6 * N * tokens_per_step) / (step_time * num_chips * peak_flops).",
+    "Inspect the XProf trace and HLO memory viewer to partition step time into MXU math, exposed collectives, VPU/copy overhead, and host stalls.",
+    "Fix the largest non-math bar first via input prefetching, operator fusion, or explicit shard_map / overlapped collective kernels."
+  ],
+  "boundary": "MFU compares against dense peak FLOPs and does not directly reward algorithmic sample efficiency; a run with higher MFU on padded or duplicate tokens can still waste total wall-clock time to target loss.",
+  "precise_terms": [
+    {
+      "term": "Model FLOPs Utilization (MFU)",
+      "plain_anchor": "share of peak chip speed spent on truly useful model math"
+    },
+    {
+      "term": "GSPMD / NamedSharding vs. shard_map",
+      "plain_anchor": "automatic compiler splitting versus hand-guided per-chip control when traces show waste"
+    },
+    {
+      "term": "XProf Step-Time Breakdown",
+      "plain_anchor": "the itemized trace separating useful math from spinning and waiting"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/jax-sharding-and-xprof-bottleneck-diagnosis.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Profiling fixes close hardware-efficiency gaps but do not resolve convergence or data-quality bottlenecks.",
+    "source_sha256": "28ef88cdf1408a922aa6f305251eb59f5c7ac10c2bf508d40f1e10cfbd660b08"
+  },
+  "challenge": "Objection: Why not just optimize kernel micro-benchmarks to hit 80% of peak TFLOP/s? Check: A matmul kernel running at 80% peak still yields 25% end-to-end MFU if the step spends 60% of wall-clock time on un-overlapped AllReduces and host dataloader stalls.",
+  "transfer": {
+    "scenario": "A software team measures developer productivity by hours spent with an IDE open, yet shipped features per month drop as engineers wait on slow CI builds and merge conflicts.",
+    "question": "Predict why optimizing the open-IDE metric fails to speed up delivery, and name the trace-like measurement that exposes the real bottleneck."
+  },
+  "rubric": {
+    "strong": "Explains that open-IDE hours count waiting and rework as busy time (proxy gap), and proposes breaking cycle time into coding, CI wait, and conflict rework to attack the largest non-productive bar.",
+    "partial": "Notes open-IDE hours are a poor metric but does not suggest decomposing end-to-end cycle time to locate the true stall.",
+    "misconception": "Assumes keeping engineers in their IDE for more hours will proportionally increase shipped features."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

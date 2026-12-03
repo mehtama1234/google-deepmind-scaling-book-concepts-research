@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:inference-prefill-decode-roofline",
+  "kind": "domain_synthesis",
+  "domain_id": "google-deepmind-scaling-book-concepts-research",
+  "title": "Why does reading a long prompt feel fast while writing one word feels slow?",
+  "question_and_purpose": "Why can a model read a thousand-word prompt in a blink yet spend much longer per word while writing its reply?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "reader",
+    "shelf",
+    "notes",
+    "page",
+    "trips"
+  ],
+  "layer_1_plain_answer": "While reading a prompt, the reader scans every word on the page in one pass after pulling the book off the shelf once. While writing a reply, the reader makes full trips back to the shelf and reloads old notes just to write one word. When old notes are compressed tightly, however, each trip carries far fewer bytes and writing speeds up.",
+  "why_ladder": {
+    "what_changed": "Compress per-token KV cache via Grouped-Query Attention (GQA) or Multi-head Latent Attention (MLA) and batch decode steps up to the HBM capacity ceiling.",
+    "why_it_helps": "Shrinking KV bytes per token directly cuts HBM reads on every decode step and frees HBM space for larger decode batches that amortize weight fetches across more sequences.",
+    "why_that_matters": "It relieves the HBM bandwidth and capacity movement wall that throttles autoregressive token generation.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Reading an entire chapter from one open book is fast, but walking across a library to pull every reference volume off the shelves just to write each single word takes forever.",
+    "disproof_test": "If doubling decode batch size from 16 to 32 at 32K context length fails to increase attention throughput while weight memory bandwidth is not saturated, then per-sequence KV cache reads are not capping decode attention intensity."
+  },
+  "familiar_situation": {
+    "example": "A librarian checks out a whole stack of books in one cart trip for a class, then makes separate trips across the building for each individual student's private notebook.",
+    "what_analogy_does_not_preserve": "Shared MLP weights benefit from batching across students, whereas each sequence's private KV cache cannot be shared across unrelated prompts except for common system prefixes."
+  },
+  "concepts": [
+    {
+      "word": "reader",
+      "meaning": "The accelerator's matrix math units executing Transformer layers."
+    },
+    {
+      "word": "shelf",
+      "meaning": "High-bandwidth memory holding model weights."
+    },
+    {
+      "word": "notes",
+      "meaning": "The growing KV cache storing past context for each sequence."
+    },
+    {
+      "word": "page",
+      "meaning": "All prompt tokens processed together in parallel during prefill."
+    },
+    {
+      "word": "trips",
+      "meaning": "Repeated HBM reads required on every autoregressive decode step."
+    }
+  ],
+  "relationships": [
+    "Prefill processes S tokens together so arithmetic intensity exceeds the hardware knee, whereas decode processes 1 token per sequence and sits far left of the knee.",
+    "Decode attention arithmetic intensity is capped by the query-to-KV head ratio regardless of batch size because each sequence reads its own KV cache."
+  ],
+  "mechanism": [
+    "Separate inference into compute-bound prefill (one pass over S prompt tokens) and bandwidth-bound decode (one token per step).",
+    "Calculate per-token KV bytes (2 * L * n_kv * d_h * bytes) to find the maximum batch size that fits in HBM at target context length.",
+    "Reduce KV footprint via GQA, MLA latent compression, or FP8 KV cache to unlock larger decode batches and faster attention reads."
+  ],
+  "boundary": "At very short contexts (e.g., S < 512) and tiny batch sizes, model weights dominate HBM traffic over the KV cache, so KV compression only yields large speedups at long contexts or large batches.",
+  "precise_terms": [
+    {
+      "term": "Prefill vs. Decode",
+      "plain_anchor": "reading the whole page at once versus writing one word per shelf trip"
+    },
+    {
+      "term": "KV Cache",
+      "plain_anchor": "the growing stack of past notes reloaded on every generated word"
+    },
+    {
+      "term": "Grouped-Query / Multi-head Latent Attention (GQA / MLA)",
+      "plain_anchor": "shrinking saved notes so each shelf trip moves far fewer bytes"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/inference-prefill-decode-roofline.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "HBM roofline calculations do not measure accuracy tradeoffs of aggressive KV quantization or sparse attention eviction.",
+    "source_sha256": "46b84d35a71530740826aeaab1e15e81bc554a7c2d9237aa03c8fa6cfcc772ca"
+  },
+  "challenge": "Objection: Can't we just batch 512 decode requests together so attention becomes compute-bound just like the MLP? Check: Each of the 512 requests brings its own separate KV cache, so both attention FLOPs and KV bytes scale by 512x, leaving attention intensity frozen at n_q / n_kv.",
+  "transfer": {
+    "scenario": "A tax office processes 500 identical standard forms in one automated batch, then answers individual phone callers whose custom case files must each be fetched from a vault before every single sentence.",
+    "question": "Predict why putting 50 phone agents on the same vault door does not raise work per vault trip, and identify what shrinks vault traffic."
+  },
+  "rubric": {
+    "strong": "Explains that each caller has a unique case file so adding callers scales vault reads proportionally to work, and proposes summarizing each case file into a compact cheat sheet before the call.",
+    "partial": "Notes the vault is busy with callers but suggests hiring more phone agents instead of shrinking file size.",
+    "misconception": "Assumes handling 50 callers at once amortizes vault trips the same way batching identical standard forms does."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

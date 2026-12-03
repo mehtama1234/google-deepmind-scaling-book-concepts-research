@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:distributed-training-parallelism-tradeoffs",
+  "kind": "domain_synthesis",
+  "domain_id": "google-deepmind-scaling-book-concepts-research",
+  "title": "Why can copying a winning cluster layout still crash or crawl?",
+  "question_and_purpose": "Why does a team layout that ran smoothly on one cluster crash out of memory or stall on another?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "desks",
+    "folders",
+    "handoffs",
+    "idle",
+    "limits"
+  ],
+  "layer_1_plain_answer": "Splitting work across desks saves space in each worker's folders, yet adds handoffs between them. Push one way of splitting too far and workers sit idle waiting on messages or run past desk limits. When you balance all splits inside every room limit together, however, the whole floor stays busy.",
+  "why_ladder": {
+    "what_changed": "Solve the coupled feasibility inequalities across Data, Fully-Sharded Data, Tensor, and Pipeline parallelism simultaneously instead of tuning one axis in isolation.",
+    "why_it_helps": "Sizing FSDP above the per-chip token roofline, capping TP inside fast intra-node links, and giving PP enough micro-batches keeps HBM usage under capacity while preventing any single collective from exceeding layer compute.",
+    "why_that_matters": "It places the training layout inside the feasible operating region defined by memory capacity, global batch size, and link bandwidth boundaries.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Loading a small truck with heavy crates cannot be fixed by piling higher once you hit the bridge height limit; you must split weight across length, width, and extra trucks together.",
+    "disproof_test": "If doubling FSDP shards past the point where per-chip tokens drop below the hardware communication critical batch size maintains constant step-time scaling with no drop in MFU, then the coupled roofline boundary is not binding."
+  },
+  "familiar_situation": {
+    "example": "A restaurant adds more line cooks to speed up dinner, but once the grill runs out of burners, extra cooks only crowd the aisle and wait for pans.",
+    "what_analogy_does_not_preserve": "In distributed training, changing the split also changes memory footprint per chip and pipeline bubble length, so you can trade one hard ceiling (memory) directly against another (micro-batch count)."
+  },
+  "concepts": [
+    {
+      "word": "desks",
+      "meaning": "Individual accelerator chips with fixed HBM capacity."
+    },
+    {
+      "word": "folders",
+      "meaning": "Model weights, optimizer states, and activations stored on each chip."
+    },
+    {
+      "word": "handoffs",
+      "meaning": "Collectives and point-to-point transfers across parallelism axes."
+    },
+    {
+      "word": "idle",
+      "meaning": "Pipeline bubbles or communication stalls leaving math units empty."
+    },
+    {
+      "word": "limits",
+      "meaning": "Hard ceilings on HBM capacity, global batch size, and link bandwidth."
+    }
+  ],
+  "relationships": [
+    "Increasing FSDP sharding reduces per-chip memory linearly but shrinks per-chip batch tokens toward the communication roofline.",
+    "Increasing pipeline stages shrinks per-chip layers but raises the bubble fraction unless micro-batches grow proportionally."
+  ],
+  "mechanism": [
+    "Compute total model state plus activation memory to set the minimum sharding product across FSDP, TP, and PP.",
+    "Cap TP inside the fast intra-node domain and cap FSDP so local batch tokens exceed the weight-gather roofline.",
+    "Allocate remaining scale to PP or pure DP while ensuring micro-batches far outnumber pipeline stages."
+  ],
+  "boundary": "If the optimization-dictated global batch size is too small for the total chip count, no static parallelism layout can keep every chip compute-bound simultaneously.",
+  "precise_terms": [
+    {
+      "term": "FSDP Critical Batch Size",
+      "plain_anchor": "the minimum tokens per desk needed to hide folder handoffs"
+    },
+    {
+      "term": "Pipeline Bubble Fraction",
+      "plain_anchor": "the share of time desks sit idle while the first and last orders drain"
+    },
+    {
+      "term": "5D Parallelism Feasible Region",
+      "plain_anchor": "the narrow zone where memory, handoff speed, and batch limits all hold at once"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/distributed-training-parallelism-tradeoffs.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Analytical feasibility models do not capture dynamic stragglers, network congestion jitter, or MoE expert load imbalance.",
+    "source_sha256": "af2bbb522f19275f527572fdab0d5bf8455fa4980062770c83c8890398a3c45b"
+  },
+  "challenge": "Objection: Why not just raise global batch size arbitrarily so FSDP always stays compute-bound? Check: Past the critical statistical batch size, larger batches yield diminishing loss reduction per token and waste total training FLOPs.",
+  "transfer": {
+    "scenario": "A warehouse divides order picking into 12 sequential stations to save shelf space per worker, while only 12 orders arrive per wave.",
+    "question": "Predict the fraction of time workers spend idle during startup and drain, and explain how changing station count versus batching fixes it."
+  },
+  "rubric": {
+    "strong": "Calculates roughly half the wave time is lost to pipeline bubble (11 / (11 + 12) ~ 48%) and recommends either reducing sequential stations or increasing wave micro-batches.",
+    "partial": "Recognizes startup idle time exists but does not relate station count to wave size.",
+    "misconception": "Assumes splitting into 12 stations always makes the warehouse 12 times faster."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

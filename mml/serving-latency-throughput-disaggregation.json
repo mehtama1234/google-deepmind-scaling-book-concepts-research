@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:serving-latency-throughput-disaggregation",
+  "kind": "domain_synthesis",
+  "domain_id": "google-deepmind-scaling-book-concepts-research",
+  "title": "Why does one long question make every other reader wait?",
+  "question_and_purpose": "Why can a single long prompt make replies stutter for every other user on the same server even when average load looks moderate?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "checkout",
+    "carts",
+    "items",
+    "lane",
+    "delays"
+  ],
+  "layer_1_plain_answer": "When giant carts and one-item shoppers share a single checkout lane, one full cart blocks everyone behind it and causes long delays. Splitting giant carts into a bulk lane and quick items into an express lane lets both groups meet their promise. When the mix of shoppers swings wildly without moving cashiers, however, one lane backs up while the other sits empty.",
+  "why_ladder": {
+    "what_changed": "Disaggregate compute-bound prefill and bandwidth-bound decode onto separate hardware pools with phase-specific parallelism and optimize goodput (joint TTFT + TPOT SLA compliance) instead of raw throughput.",
+    "why_it_helps": "Isolating long prefill bursts from active decode loops prevents prompt processing from stalling per-token decode steps and lets each pool pick its own optimal tensor-parallel and batch configuration.",
+    "why_that_matters": "It eliminates cross-phase queuing interference and tail-latency spikes in interactive user feedback loops.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "An express lane for ten-item shoppers keeps moving smoothly only when shoppers with overflowing bulk carts are routed to a dedicated bulk register.",
+    "disproof_test": "If collocating 4K-token prefills with active decode batches on the same GPU pool achieves equal or higher goodput at 500 ms TTFT and 50 ms TPOT SLAs than a disaggregated pool with matched total chips, then prefill-decode interference is not limiting goodput."
+  },
+  "familiar_situation": {
+    "example": "A hospital emergency room separates rapid triage checks from multi-hour surgeries so routine patients are not stalled for hours behind one complex operation.",
+    "what_analogy_does_not_preserve": "Disaggregated LLM serving must physically ship the finished KV cache from the prefill pool to the decode pool over the network, adding transfer latency that has no equivalent when patients simply walk down a hall."
+  },
+  "concepts": [
+    {
+      "word": "checkout",
+      "meaning": "An accelerator pool serving incoming LLM requests."
+    },
+    {
+      "word": "carts",
+      "meaning": "Long prompt prefills that consume heavy compute bursts."
+    },
+    {
+      "word": "items",
+      "meaning": "Individual decode tokens requiring tight, steady delivery."
+    },
+    {
+      "word": "lane",
+      "meaning": "A dedicated prefill or decode serving instance."
+    },
+    {
+      "word": "delays",
+      "meaning": "Tail-latency SLA violations on TTFT or TPOT."
+    }
+  ],
+  "relationships": [
+    "Collocating prefill and decode couples TTFT and TPOT so long prefills directly spike decode TPOT.",
+    "Disaggregating pools raises SLA-compliant goodput when KV transfer time is smaller than the avoided interference delay."
+  ],
+  "mechanism": [
+    "Measure goodput as request rate satisfying both TTFT and TPOT SLAs rather than raw aggregate tokens per second.",
+    "Assign separate accelerator pools and parallelism degrees to prefill (compute-optimized) and decode (bandwidth-optimized).",
+    "Transfer KV caches over high-speed interconnect (or shared DRAM/SSD prefix pools like Mooncake) and rebalance pool ratios as prompt/output lengths shift."
+  ],
+  "boundary": "On small clusters with slow inter-node links or workloads with very short prompts, KV-cache transfer overhead and static pool stranding can outweigh disaggregation gains.",
+  "precise_terms": [
+    {
+      "term": "TTFT & TPOT",
+      "plain_anchor": "wait for the first word versus steady gap between each generated word"
+    },
+    {
+      "term": "Goodput",
+      "plain_anchor": "shoppers served who actually beat both wait-time promises"
+    },
+    {
+      "term": "Prefill-Decode Disaggregation",
+      "plain_anchor": "separating bulk checkout lanes from express lanes and handing off the receipt"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/serving-latency-throughput-disaggregation.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "DistServe's 7.4x goodput gains depend on workload prompt-to-output ratios and tight SLA targets; loose SLAs or homogeneous short prompts show smaller gaps.",
+    "source_sha256": "4dd731e358b30450549fce05567e4406f9c17642cad1a6608e8653dea0d91ea6"
+  },
+  "challenge": "Objection: Doesn't chunked prefill on a collocated server already solve decode stalls without paying KV transfer costs? Check: Chunked prefill bounds single-step stall size, but still forces both phases to share one parallelism layout and steals memory/compute from decode batches during heavy prompt bursts.",
+  "transfer": {
+    "scenario": "A bakery runs one oven for both 90-minute wedding cakes and 3-minute croissants, promising customers hot croissants in under 5 minutes.",
+    "question": "Predict why average daily pastry output can look high while croissant promises fail, and name the risk of splitting into two fixed ovens."
+  },
+  "rubric": {
+    "strong": "Explains that wedding cakes lock the oven and violate croissant wait promises (low goodput despite high raw output), and warns that two fixed ovens risk stranding capacity when cake-vs-croissant demand shifts.",
+    "partial": "Suggests buying a second oven for croissants without identifying the utilization risk when demand ratios fluctuate.",
+    "misconception": "Believes raising oven temperature or maximizing total daily pastries guarantees fast croissant service."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
