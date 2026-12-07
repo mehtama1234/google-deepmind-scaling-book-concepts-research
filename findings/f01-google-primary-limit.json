@@ -1,0 +1,18 @@
+{
+  "contract": "signal_finding.v1",
+  "id": "finding:f01-google-primary-limit",
+  "title": "Scaling Book (Google DeepMind): TPU/GPU Roofline & Distributed Parallelism Tradeoffs",
+  "theme": "TPU/GPU Roofline & Distributed Parallelism Tradeoffs",
+  "subtheme": "Scaling Book (Google DeepMind)",
+  "fundamental_limit": "waiting_or_movement",
+  "plain_statement": "Collective communication latency and arithmetic intensity dictate the exact crossover between data, tensor, pipeline, and expert parallelism.",
+  "supporting_papers": [
+    "paper:google-primary-domain-source",
+    "paper:google-zero-gpu-verification-bench"
+  ],
+  "contradicting_or_limiting_evidence": "Exact numerical crossover depends on hardware generation, operating regime, and workload shape.",
+  "lab_verification": "labs/lab01_roofline_arithmetic_intensity.py",
+  "disproof_test": "Re-run labs/lab01_roofline_arithmetic_intensity.py under perturbed boundary parameters and check whether the predicted limit scaling breaks.",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

@@ -1,0 +1,18 @@
+{
+  "contract": "signal_paper.v1",
+  "id": "paper:google-zero-gpu-verification-bench",
+  "title": "Deterministic Zero-GPU Verification Suite — Scaling Book (Google DeepMind)",
+  "year": 2026,
+  "venue": "Local Verification Export",
+  "arena": "industry",
+  "source_url_or_path": "data/exports/lab-verification-results.json",
+  "sha256": "e46a7ff7cb4c6b304420427b4a31a958ac57577f94418cd8d42ef7078fb65a72",
+  "theme": "Executable First-Principles Verification",
+  "subtheme": "Pure-Python CPU Lab Checks",
+  "fundamental_limit": "waiting_or_movement",
+  "core_claim": "All core mechanisms in Scaling Book (Google DeepMind) verify deterministically on CPU via pure-Python Zero-GPU labs.",
+  "key_metric": "All local Zero-GPU labs PASS",
+  "evidence_boundary": "Deterministic low-dimensional CPU checks; does not replace large-scale hardware benchmarks.",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

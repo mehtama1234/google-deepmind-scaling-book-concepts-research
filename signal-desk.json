@@ -9,7 +9,10 @@
     "analysis",
     "raw-material",
     "research",
-    "intake"
+    "intake",
+    "papers",
+    "findings",
+    "north-star"
   ],
   "ignore_dirs": [
     ".git",
@@ -26,5 +29,8 @@
     "kit",
     ".pytest_cache"
   ],
-  "wave_size": 4
+  "wave_size": 4,
+  "product_bets": [
+    "bet_c_signal_desk_saas"
+  ]
 }

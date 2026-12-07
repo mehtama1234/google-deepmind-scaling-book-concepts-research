@@ -1,0 +1,18 @@
+{
+  "contract": "north_star_bet.v1",
+  "id": "bet:distributed-parallelism-roofline-planner",
+  "bet_family": "bet_c_signal_desk_saas",
+  "title": "Distributed Parallelism & Collective Roofline Planner",
+  "target_product": "Verify + Build",
+  "commercial_stage": "C_commercial_saas",
+  "fundamental_limit": "waiting_or_movement",
+  "arena_gap": "Cluster teams waste millions in idle accelerator hours by picking sharding topologies without modeling collective communication ceilings.",
+  "supporting_findings": [
+    "finding:f01-google-primary-limit"
+  ],
+  "first_principles_anchor": "mml/distributed-training-parallelism-tradeoffs.md",
+  "architecture_thesis": "Provide deterministic CPU roofline and collective-overlap planners that flag communication-bound sharding before multi-node launches.",
+  "kill_criteria": "Kill if roofline sharding predictions miss measured MFU regime transitions by > 15% on public cluster traces within 6 months.",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}
