@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T22:08:41+00:00",
+  "generated_at": "2026-12-13T06:43:29+00:00",
   "domain_id": "google-deepmind-scaling-book-concepts-research",
   "source_type": "course",
   "drive_subfolder": "google-deepmind-scaling-book-concepts-research",
   "files_scanned": 34,
-  "new_files": 5,
+  "new_files": 0,
   "changed_files": 0,
-  "unchanged_files": 29,
+  "unchanged_files": 34,
   "existing_mml_packets": 8,
   "cluster_count": 6,
   "wave_size": 4,
@@ -14,67 +14,21 @@
     {
       "wave": 1,
       "clusters": [
+        "raw-material",
+        "research-deep-surveys",
         "north-star",
-        "findings",
-        "papers",
-        "raw-material"
+        "analysis"
       ]
     },
     {
       "wave": 2,
       "clusters": [
-        "research-deep-surveys",
-        "analysis"
+        "findings",
+        "papers"
       ]
     }
   ],
   "clusters": [
-    {
-      "cluster": "north-star",
-      "file_count": 3,
-      "new_or_changed": 3,
-      "total_kb": 7.5,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "north-star/INDEX.md",
-        "north-star/NORTH-STAR.md",
-        "north-star/PLATFORM-VISION.md"
-      ],
-      "all_files": [
-        "north-star/INDEX.md",
-        "north-star/NORTH-STAR.md",
-        "north-star/PLATFORM-VISION.md"
-      ]
-    },
-    {
-      "cluster": "findings",
-      "file_count": 1,
-      "new_or_changed": 1,
-      "total_kb": 0.6,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "findings/INDEX.md"
-      ],
-      "all_files": [
-        "findings/INDEX.md"
-      ]
-    },
-    {
-      "cluster": "papers",
-      "file_count": 1,
-      "new_or_changed": 1,
-      "total_kb": 0.7,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "papers/INDEX.md"
-      ],
-      "all_files": [
-        "papers/INDEX.md"
-      ]
-    },
     {
       "cluster": "raw-material",
       "file_count": 20,
@@ -138,6 +92,24 @@
       ]
     },
     {
+      "cluster": "north-star",
+      "file_count": 3,
+      "new_or_changed": 0,
+      "total_kb": 7.5,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "north-star/INDEX.md",
+        "north-star/NORTH-STAR.md",
+        "north-star/PLATFORM-VISION.md"
+      ],
+      "all_files": [
+        "north-star/INDEX.md",
+        "north-star/NORTH-STAR.md",
+        "north-star/PLATFORM-VISION.md"
+      ]
+    },
+    {
       "cluster": "analysis",
       "file_count": 1,
       "new_or_changed": 0,
@@ -149,6 +121,34 @@
       ],
       "all_files": [
         "analysis/survey/themes-and-3-lens-survey.md"
+      ]
+    },
+    {
+      "cluster": "findings",
+      "file_count": 1,
+      "new_or_changed": 0,
+      "total_kb": 0.6,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "findings/INDEX.md"
+      ],
+      "all_files": [
+        "findings/INDEX.md"
+      ]
+    },
+    {
+      "cluster": "papers",
+      "file_count": 1,
+      "new_or_changed": 0,
+      "total_kb": 0.7,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "papers/INDEX.md"
+      ],
+      "all_files": [
+        "papers/INDEX.md"
       ]
     }
   ]
