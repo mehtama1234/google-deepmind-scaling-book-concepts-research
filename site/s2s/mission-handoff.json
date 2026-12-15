@@ -1,0 +1,18 @@
+{
+  "handoff": {
+    "schema_version": "mission-spec-handoff.v1",
+    "mission_id": "mission-google-deepmind-scaling-book-concepts-research-s2s",
+    "source_repo": "google-deepmind-scaling-book-concepts-research",
+    "source_path": "signal-desk.json",
+    "source_sha256": "65f0044371dd86ff8ae072dbfb29ffe5ca21735dd447f9f0a3291d1ed003ec7b",
+    "target_product": "citedesk",
+    "fundamental_limit": "waiting_or_movement",
+    "objective": "Four interlocking products built on one shared evidence-pinned kernel for google-deepmind-scaling-book-concepts-research.",
+    "max_budget_usd": 25.0,
+    "max_latency_ms": 5000,
+    "payload_sha256": "285ec18eb7f48ef7b5ea93ce7937696c5af528f3d2552718701088845e92f4ca"
+  },
+  "handoff_b64": "eyJmdW5kYW1lbnRhbF9saW1pdCI6IndhaXRpbmdfb3JfbW92ZW1lbnQiLCJtYXhfYnVkZ2V0X3VzZCI6MjUuMCwibWF4X2xhdGVuY3lfbXMiOjUwMDAsIm1pc3Npb25faWQiOiJtaXNzaW9uLWdvb2dsZS1kZWVwbWluZC1zY2FsaW5nLWJvb2stY29uY2VwdHMtcmVzZWFyY2gtczJzIiwib2JqZWN0aXZlIjoiRm91ciBpbnRlcmxvY2tpbmcgcHJvZHVjdHMgYnVpbHQgb24gb25lIHNoYXJlZCBldmlkZW5jZS1waW5uZWQga2VybmVsIGZvciBnb29nbGUtZGVlcG1pbmQtc2NhbGluZy1ib29rLWNvbmNlcHRzLXJlc2VhcmNoLiIsInBheWxvYWRfc2hhMjU2IjoiMjg1ZWMxOGViN2Y0OGVmN2I1ZWE5M2NlNzkzNzY5NmM1YWY1MjhmM2QyNTUyNzE4NzAxMDg4ODQ1ZTkyZjRjYSIsInNjaGVtYV92ZXJzaW9uIjoibWlzc2lvbi1zcGVjLWhhbmRvZmYudjEiLCJzb3VyY2VfcGF0aCI6InNpZ25hbC1kZXNrLmpzb24iLCJzb3VyY2VfcmVwbyI6Imdvb2dsZS1kZWVwbWluZC1zY2FsaW5nLWJvb2stY29uY2VwdHMtcmVzZWFyY2giLCJzb3VyY2Vfc2hhMjU2IjoiNjVmMDA0NDM3MWRkODZmZjhhZTA3MmRiZmIyOWZmZTVjYTIxNzM1ZGQ0NDdmOWYwYTMyOTFkMWVkMDAzZWM3YiIsInRhcmdldF9wcm9kdWN0IjoiY2l0ZWRlc2sifQ==",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

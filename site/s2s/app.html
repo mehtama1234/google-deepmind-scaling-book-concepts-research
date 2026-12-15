@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 03 · Review Queue · google-deepmind-scaling-book-concepts-research S2S</title>
+<meta name="description" content="Interactive Meaning Review queue for google-deepmind-scaling-book-concepts-research.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/s2s-platform.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">S2S</span>
+      <span>GOOGLE-DEEPMIND-SCALING-BOOK-CONCEPTS-RESEARCH</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html" aria-current="page">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li>
+        <li><a href="../studio.html">Studio ↗</a></li>
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-app">
+  <div class="wrap">
+    <p class="eyebrow">Sheet 03 · Human Meaning Review Gate</p>
+    <h1 id="h1-app">Review queue: <em>every draft held at claims_allowed: false</em></h1>
+    <p class="lead">Inspect each 5-Rung Why-Ladder packet before approving it. Decisions save in your browser's local storage and export as a JSON review ledger for CLI commit via <code>why_ladder.py review</code>.</p>
+
+    <div class="sheet" style="margin:20px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div class="btn-row" id="rq-filters">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All (8)</button>
+        <button class="chip" type="button" data-f="pending" aria-pressed="false">Pending</button>
+        <button class="chip" type="button" data-f="accept" aria-pressed="false">Accepted</button>
+        <button class="chip" type="button" data-f="revise" aria-pressed="false">Revise</button>
+        <button class="chip" type="button" data-f="reject" aria-pressed="false">Rejected</button>
+      </div>
+      <div class="btn-row">
+        <button class="cta rust" id="rq-export" type="button">Export Review Ledger JSON</button>
+        <button class="cta ghost" id="rq-reset" type="button">Reset Local Decisions</button>
+      </div>
+    </div>
+
+    <div class="grid g2" id="rq-list"></div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">google-deepmind-scaling-book-concepts-research · Sense-to-Silicon Drawing Set</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every paper hash, Zero-GPU lab metric, product specification, and review-gate count is generated directly from <code>google-deepmind-scaling-book-concepts-research</code>. Drafts remain <code>claims_allowed: false</code> until human Meaning Review.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/s2s-platform.js" defer></script>
+<script>
+(function(){
+  const PACKETS = [{"id": "domain_synthesis:distributed-training-parallelism-tradeoffs", "slug": "distributed-training-parallelism-tradeoffs", "title": "Why can copying a winning cluster layout still crash or crawl?", "file": "mml/distributed-training-parallelism-tradeoffs.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "boundary_constraint", "what_changed": "Solve the coupled feasibility inequalities across Data, Fully-Sharded Data, Tensor, and Pipeline parallelism simultaneously instead of tuning one axis in isolation.", "why_it_helps": "Sizing FSDP above the per-chip token roofline, capping TP inside fast intra-node links, and giving PP enough micro-batches keeps HBM usage under capacity while preventing any single collective from exceeding layer compute.", "why_that_matters": "It places the training layout inside the feasible operating region defined by memory capacity, global batch size, and link bandwidth boundaries.", "simple_picture": "Loading a small truck with heavy crates cannot be fixed by piling higher once you hit the bridge height limit; you must split weight across length, width, and extra trucks together.", "disproof_test": "If doubling FSDP shards past the point where per-chip tokens drop below the hardware communication critical batch size maintains constant step-time scaling with no drop in MFU, then the coupled roofline boundary is not binding.", "plain_answer": "Splitting work across desks saves space in each worker's folders, yet adds handoffs between them. Push one way of splitting too far and workers sit idle waiting on messages or run past desk limits. When you balance all splits inside every room limit together, however, the whole floor stays busy.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:inference-prefill-decode-roofline", "slug": "inference-prefill-decode-roofline", "title": "Why does reading a long prompt feel fast while writing one word feels slow?", "file": "mml/inference-prefill-decode-roofline.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "waiting_or_movement", "what_changed": "Compress per-token KV cache via Grouped-Query Attention (GQA) or Multi-head Latent Attention (MLA) and batch decode steps up to the HBM capacity ceiling.", "why_it_helps": "Shrinking KV bytes per token directly cuts HBM reads on every decode step and frees HBM space for larger decode batches that amortize weight fetches across more sequences.", "why_that_matters": "It relieves the HBM bandwidth and capacity movement wall that throttles autoregressive token generation.", "simple_picture": "Reading an entire chapter from one open book is fast, but walking across a library to pull every reference volume off the shelves just to write each single word takes forever.", "disproof_test": "If doubling decode batch size from 16 to 32 at 32K context length fails to increase attention throughput while weight memory bandwidth is not saturated, then per-sequence KV cache reads are not capping decode attention intensity.", "plain_answer": "While reading a prompt, the reader scans every word on the page in one pass after pulling the book off the shelf once. While writing a reply, the reader makes full trips back to the shelf and reloads old notes just to write one word. When old notes are compressed tightly, however, each trip carries far fewer bytes and writing speeds up.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:jax-sharding-and-xprof-bottleneck-diagnosis", "slug": "jax-sharding-and-xprof-bottleneck-diagnosis", "title": "Why can a meter read ninety percent busy while real progress crawls?", "file": "mml/jax-sharding-and-xprof-bottleneck-diagnosis.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "incentive_or_proxy_gap", "what_changed": "Replace coarse device-utilization proxies with Model FLOPs Utilization (MFU) and XProf trace-level step attribution (separating useful MXU math, exposed collectives, host stalls, and unfused VPU copies), using shard_map or custom kernels where auto-sharding stalls.", "why_it_helps": "Measuring useful model FLOPs per wall-clock second directly exposes non-productive device activity (padding, redundant copies, serialized collectives, input stalls) that device-active meters hide.", "why_that_matters": "It closes the proxy measurement gap between looking busy and actually advancing training near the physical roofline.", "simple_picture": "A delivery truck's engine-hours meter reads 100% busy all afternoon even if the driver spent half the shift idling in traffic and repacking the same boxes.", "disproof_test": "If eliminating exposed collectives and host input stalls identified in an XProf trace fails to raise measured MFU while device-active percentage stays above 85%, then the trace attribution did not identify the true bottleneck.", "plain_answer": "A simple busy meter counts any moment a chip is active, even when it is spinning on copies, waiting on messages, or redoing old work. Looking at a step trace and counting only useful math exposes where real time actually went. When you track useful math against hardware peak instead of the busy meter, however, the hidden waste becomes obvious.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:roofline-arithmetic-intensity", "slug": "roofline-arithmetic-intensity", "title": "Why can a faster chip run a model no faster than an older one?", "file": "mml/roofline-arithmetic-intensity.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "waiting_or_movement", "what_changed": "Compute the roofline ratio (peak math rate divided by memory bandwidth) to size the batch or shrink weight bytes per reuse before upgrading compute silicon.", "why_it_helps": "Bundling more tokens per weight load or halving weight bytes per parameter raises the arithmetic work performed per byte fetched from memory until the math units stay continuously fed.", "why_that_matters": "It removes idle compute cycles spent stalling on HBM data transfers, directly addressing the physical movement ceiling between memory and math units.", "simple_picture": "Two chefs who can chop twice as fast still serve dinner at the same speed if a single narrow doorway lets only one ingredient crate in per minute.", "disproof_test": "If doubling batch size from 16 to 64 tokens while keeping model weights fixed on HBM fails to reduce per-token latency by roughly 3-4x in the memory-bound regime, then HBM byte movement was not the active bottleneck.", "plain_answer": "A fast kitchen still finishes slowly when cooks spend most of their time making trips to the pantry. If you bundle many orders together, each trip feeds many meals and the wait disappears. When the group of orders stays too small, however, extra cooking speed sits idle because pantry delivery sets the pace.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:serving-latency-throughput-disaggregation", "slug": "serving-latency-throughput-disaggregation", "title": "Why does one long question make every other reader wait?", "file": "mml/serving-latency-throughput-disaggregation.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "feedback_or_delay", "what_changed": "Disaggregate compute-bound prefill and bandwidth-bound decode onto separate hardware pools with phase-specific parallelism and optimize goodput (joint TTFT + TPOT SLA compliance) instead of raw throughput.", "why_it_helps": "Isolating long prefill bursts from active decode loops prevents prompt processing from stalling per-token decode steps and lets each pool pick its own optimal tensor-parallel and batch configuration.", "why_that_matters": "It eliminates cross-phase queuing interference and tail-latency spikes in interactive user feedback loops.", "simple_picture": "An express lane for ten-item shoppers keeps moving smoothly only when shoppers with overflowing bulk carts are routed to a dedicated bulk register.", "disproof_test": "If collocating 4K-token prefills with active decode batches on the same GPU pool achieves equal or higher goodput at 500 ms TTFT and 50 ms TPOT SLAs than a disaggregated pool with matched total chips, then prefill-decode interference is not limiting goodput.", "plain_answer": "When giant carts and one-item shoppers share a single checkout lane, one full cart blocks everyone behind it and causes long delays. Splitting giant carts into a bulk lane and quick items into an express lane lets both groups meet their promise. When the mix of shoppers swings wildly without moving cashiers, however, one lane backs up while the other sits empty.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:sharded-matmul-and-collectives", "slug": "sharded-matmul-and-collectives", "title": "Why can splitting one big table across chips cut speed in half?", "file": "mml/sharded-matmul-and-collectives.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "waiting_or_movement", "what_changed": "Pair column-sharded and row-sharded layers (eliminating inner reductions), use ReduceScatter instead of AllReduce when outputs stay sharded, and chunk collectives to overlap with matrix compute.", "why_it_helps": "Replacing an AllReduce with ReduceScatter halves wire bytes, pairing complementary shards removes one barrier per MLP block, and chunking runs wire transfers concurrently with math instead of sequentially.", "why_that_matters": "It converts additive compute-plus-communication time into the maximum of the two, preventing wire movement from halving hardware utilization.", "simple_picture": "Two painters working on separate halves of a mural lose time if they both stop painting to pass buckets, instead of passing the next color while painting the current panel.", "disproof_test": "If replacing serialized AllReduce with K-chunked collective matmul when T_math equals T_comms fails to reduce total step time below 0.75 * (T_math + T_comms), then communication overlap is not hiding wire transfer time.", "plain_answer": "When two chips split the same matching edge of a table, neither chip holds the full answer alone. Each chip finishes its slices and then must wait while partial totals travel across the wire. When work is broken into small chunks so math and shipping overlap, however, that wait largely vanishes.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:tpu-gpu-interconnect-topology", "slug": "tpu-gpu-interconnect-topology", "title": "Why does adding a ninth chip suddenly slow a cluster down?", "file": "mml/tpu-gpu-interconnect-topology.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "waiting_or_movement", "what_changed": "Map high-frequency tensor or expert communication strictly inside the fast scale-up domain (intra-node NVLink or local TPU torus axes) and reserve slow scale-out links for low-frequency data or pipeline stages.", "why_it_helps": "Keeping frequent per-layer reductions on links with 3-9x higher bandwidth prevents slow cross-node NICs from serializing every layer's forward and backward pass.", "why_that_matters": "It stops inter-node wire bandwidth from dominating step time across the entire cluster.", "simple_picture": "Eight cooks passing plates across one shared counter work smoothly, but putting the ninth cook across a busy street forces everyone to pause at the crosswalk.", "disproof_test": "If running tensor parallelism at TP=16 across two 8-GPU nodes connected by 50 GB/s InfiniBand achieves the same step-time scaling as TP=16 inside a single 72-GPU NVLink domain, then the node-boundary bandwidth cliff is not governing collective time.", "plain_answer": "Inside one building, workers pass boxes down a wide hallway with almost no traffic. Adding a ninth worker forces boxes across a narrow bridge between rooms, causing a sudden slowdown. When every worker shares the same wide fabric, however, adding more rooms keeps pace instead of stalling.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:transformer-flops-memory-accounting", "slug": "transformer-flops-memory-accounting", "title": "Why can training a small model longer make shrinking its numbers fail?", "file": "mml/transformer-flops-memory-accounting.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "information", "what_changed": "Account for numeric precision directly inside scaling budgets via effective parameter count and fine-grained block scaling with high-precision accumulation (e.g., 1x128/128x128 FP8 with FP32 promotion) instead of naive post-training rounding.", "why_it_helps": "Fine-grained block scales prevent rare large activations from compressing the dynamic range of neighboring values, and high-precision accumulation stops rounding drift across long dot products.", "why_that_matters": "It preserves representational capacity per bit, avoiding information loss when weights are heavily saturated by overtraining.", "simple_picture": "Compressing a nearly blank photo to a tiny JPEG barely changes it, but compressing a dense map filled with tiny street names smears the labels into unreadable gray.", "disproof_test": "If post-training 4-bit quantization produces identical perplexity loss on a model trained at D/N = 2000 as on the same architecture trained at D/N = 20, then weight information saturation from overtraining is not driving quantization degradation.", "plain_answer": "A small notebook packed with dense notes uses every bit of space on its pages. Heavy rounding after writing turns tight handwriting into blur, erasing details that a half-empty notebook could spare. When you use wider pages or adjust scale block by block during writing, however, rounding keeps the notes readable.", "analogy_limit": "", "sha256": "", "source": ""}];
+  const STORE_KEY = "s2s_review_queue::google-deepmind-scaling-book-concepts-research";
+  let decisions = {};
+  try { decisions = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
+  let filter = "all";
+  const list = document.getElementById("rq-list");
+
+  function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); }
+  function esc(s){ return String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+  function render(){
+    if (!PACKETS.length) {
+      list.innerHTML = '<div class="card"><span class="ghost-tag">— · No mml/*.json packets wired</span></div>';
+      return;
+    }
+    const items = PACKETS.filter(p => {
+      const d = (decisions[p.slug] || {}).decision || "pending";
+      return filter === "all" || d === filter;
+    });
+    if (!items.length) {
+      list.innerHTML = '<div class="card"><p>No packets match this filter.</p></div>';
+      return;
+    }
+    list.innerHTML = items.map(p => {
+      const cur = decisions[p.slug] || { decision: "pending", note: "" };
+      return `<article class="card ${cur.decision === 'accept' ? '' : 'focus'}">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span class="badge rust">${esc(p.limit)}</span>
+          <span class="badge">${esc(cur.decision.toUpperCase())} · claims_allowed: false</span>
+        </div>
+        <h3>${esc(p.title)}</h3>
+        <p class="mono" style="font-size:12px">${esc(p.file)} · sha256:${esc(p.sha256 || "n/a")}</p>
+        <p><strong>What changed:</strong> ${esc(p.what_changed || "—")}</p>
+        <p><strong>Why it helps:</strong> ${esc(p.why_it_helps || "—")}</p>
+        <p><strong>Simple picture:</strong> ${esc(p.simple_picture || "—")}</p>
+        <p style="color:var(--s2s-rust)"><strong>Disproof test:</strong> ${esc(p.disproof_test || "—")}</p>
+        <div style="margin-top:8px">
+          <input type="text" data-note="${esc(p.slug)}" value="${esc(cur.note)}" placeholder="Reviewer note (optional)..." aria-label="Reviewer note for ${esc(p.title)}">
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="chip" type="button" data-act="accept" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'accept'}">Accept</button>
+          <button class="chip" type="button" data-act="revise" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'revise'}">Revise</button>
+          <button class="chip" type="button" data-act="reject" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'reject'}">Reject</button>
+        </div>
+      </article>`;
+    }).join("");
+
+    list.querySelectorAll("[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const slug = btn.getAttribute("data-slug");
+        const act = btn.getAttribute("data-act");
+        const noteEl = list.querySelector(`[data-note="${slug}"]`);
+        decisions[slug] = { decision: act, note: noteEl ? noteEl.value : "", decided_at: new Date().toISOString() };
+        save();
+        render();
+      });
+    });
+  }
+
+  document.querySelectorAll("#rq-filters [data-f]").forEach(b => {
+    b.addEventListener("click", () => {
+      filter = b.getAttribute("data-f");
+      document.querySelectorAll("#rq-filters [data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+
+  document.getElementById("rq-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ repo: "google-deepmind-scaling-book-concepts-research", exported_at: new Date().toISOString(), decisions }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "google-deepmind-scaling-book-concepts-research-meaning-review-ledger.json";
+    a.click();
+  });
+
+  document.getElementById("rq-reset").addEventListener("click", () => {
+    decisions = {};
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
