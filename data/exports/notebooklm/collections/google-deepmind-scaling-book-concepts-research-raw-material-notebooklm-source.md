@@ -1,6 +1,6 @@
 # google-deepmind-scaling-book-concepts-research — Collection: raw-material
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 20
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-21`) | Files: 20
 
 ## Source: `raw-material/auto-ingested/https-jax-ml-github-io-scaling-book.txt`
 

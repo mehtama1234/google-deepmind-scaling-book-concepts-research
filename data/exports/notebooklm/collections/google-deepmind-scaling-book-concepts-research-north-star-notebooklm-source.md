@@ -1,6 +1,6 @@
 # google-deepmind-scaling-book-concepts-research — Collection: north-star
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 3
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-21`) | Files: 3
 
 ## Source: `north-star/INDEX.md`
 
