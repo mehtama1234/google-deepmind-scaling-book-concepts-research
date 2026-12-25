@@ -1,6 +1,6 @@
 # google-deepmind-scaling-book-concepts-research — NotebookLM Source & First-Principles Companion Index
 
-Generated: `2026-12-21` | Drive subfolder: `Signal-Desk-NotebookLM/google-deepmind-scaling-book-concepts-research/`
+Generated: `2026-12-25` | Drive subfolder: `Signal-Desk-NotebookLM/google-deepmind-scaling-book-concepts-research/`
 
 | Slug | Fundamental Limit | NotebookLM Source | Custom Host Prompt | Clean 3-Min Writeup |
 | --- | --- | --- | --- | --- |
